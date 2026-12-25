@@ -10,6 +10,8 @@ Kubernetes deployment infrastructure for the BSV multicast transaction-distribut
 BRC-139 announcer (`shard-manifest`) ships as its own chart and is deployed
 alongside participants; see [`docs/architecture.md`](docs/architecture.md).
 
+![An operator runs multicast-kube-infra to bring up a cluster, the platform addons and the multicast application charts, in that order](docs/figures/three-layers.svg)
+
 This repo is **distribution-agnostic**: the cluster bring-up lives under
 `distributions/<dist>/`, while the platform addons (`platform/`) and the application
 layer (`apps/`) consume only a `KUBECONFIG`. The shipped distribution is **k0s**.
