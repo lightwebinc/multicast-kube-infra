@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">multicast-kube-infra: the multicast stack on Kubernetes in three layers</title>
+  <desc id="d">An operator copies the example files and runs make. multicast-kube-infra brings up a k0s cluster, then the platform addons, then the application charts pulled from the chart registry. The application pods reach the multicast fabric on a second network interface.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#9aa3b5"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5b93f5"/>
+    </marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .wb { font-size: 12px; font-weight: 500; fill: #ffffff; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+    </style>
+  </defs>
+  <rect width="960" height="400" fill="#000000"/>
+
+  <!-- operator -->
+  <rect class="box" x="24" y="53" width="190" height="86" rx="12"/>
+  <text class="h" x="40" y="83">Operator</text>
+  <text class="s" x="40" y="103">copies the examples,</text>
+  <text class="s" x="40" y="120">runs make all</text>
+
+  <path class="line" d="M214 96H246" marker-end="url(#a)"/>
+
+  <!-- this repository -->
+  <rect class="key" x="250" y="46" width="220" height="100" rx="12"/>
+  <text class="w" x="266" y="78">multicast-kube-infra</text>
+  <text class="wb" x="266" y="101">scripts, Helmfiles and</text>
+  <text class="wb" x="266" y="118">templates, run by make</text>
+
+  <!-- the three layers, in order -->
+  <path class="line" d="M360 146V232" marker-end="url(#a)"/>
+  <path class="line" d="M360 190H119V232" marker-end="url(#a)"/>
+  <path class="line" d="M360 190H560V232" marker-end="url(#a)"/>
+  <text class="lab" x="131" y="216">make bootstrap</text>
+  <text class="lab" x="372" y="216">make platform</text>
+  <text class="lab" x="572" y="216">make apps</text>
+
+  <!-- chart registry -->
+  <rect class="box" x="772" y="53" width="168" height="86" rx="12"/>
+  <text class="h" x="788" y="83">Chart registry</text>
+  <text class="s" x="788" y="103">from the charts</text>
+  <text class="s" x="788" y="120">repository, as OCI</text>
+
+  <path class="line" d="M856 139V190H680V232" marker-end="url(#a)"/>
+  <text class="lab" x="700" y="178">Helm charts</text>
+
+  <!-- cluster -->
+  <rect class="box" x="24" y="236" width="190" height="112" rx="12"/>
+  <text class="h" x="40" y="262">1. Cluster</text>
+  <text class="s" x="40" y="286">k0s, set up by k0sctl</text>
+  <text class="s" x="40" y="303">over SSH</text>
+
+  <path class="line" d="M214 292H246" marker-end="url(#a)"/>
+
+  <!-- platform -->
+  <rect class="box" x="250" y="236" width="210" height="112" rx="12"/>
+  <text class="h" x="266" y="262">2. Platform</text>
+  <text class="s" x="266" y="286">a CNI, Multus, a secrets</text>
+  <text class="s" x="266" y="303">operator, and the pod</text>
+  <text class="s" x="266" y="320">network on the fabric NIC</text>
+
+  <path class="line" d="M460 292H492" marker-end="url(#a)"/>
+
+  <!-- apps -->
+  <rect class="node" x="496" y="236" width="230" height="112" rx="14"/>
+  <text class="h" x="512" y="262">3. Apps</text>
+  <text class="s" x="512" y="286">shard-proxy, shard-listener,</text>
+  <text class="s" x="512" y="303">retry-endpoint and</text>
+  <text class="s" x="512" y="320">subtx-generator, by Helmfile</text>
+
+  <path class="plane" d="M730 292H768" marker-start="url(#b)" marker-end="url(#b)"/>
+
+  <!-- fabric -->
+  <rect class="box" x="772" y="249" width="168" height="86" rx="12"/>
+  <text class="h" x="788" y="279">Multicast fabric</text>
+  <text class="s" x="788" y="299">pods reach it on a</text>
+  <text class="s" x="788" y="316">second interface</text>
+</svg>
