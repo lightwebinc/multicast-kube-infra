@@ -98,13 +98,14 @@ listing the publishers on the listener (`ssmPublishersStatic` or
 ### PIM-SSM in the fabric
 
 When any deployment opts into `sourceMode=ssm` the upstream router MUST
-enable PIM-SSM on the `FF3x::/32` range:
+enable PIM-SSM on the fabric's registered block, `FF05::B:0/112` (site)
+and `FF0E::B:0/112` (global) for group id `0x000B` (RFC 4604 s2):
 
 - **Posture B** (data-plane SSM, ASM control groups): PIM-SSM and
   PIM-SM (with an RP) coexist on the fabric. MLDv2 mandatory.
 - **Posture C** (SSM-everywhere intra-domain): PIM-SSM only. **No RP,
   no PIM-SM, no MSDP.** This is the recommended steady state; the
-  fabric config shrinks to "enable PIM-SSM on FF3x::/32, enforce
+  fabric config shrinks to "enable PIM-SSM on FF0X::B:0/112, enforce
   MLDv2".
 - **Posture D** (SSM inter-domain): PIM-SSM peering across
   administrative domains. The only RFC 8815-compliant inter-domain
