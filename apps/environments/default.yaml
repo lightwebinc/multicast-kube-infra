@@ -26,7 +26,7 @@ shared:
   dataPort: 9001
   beaconPort: 9300
   fabricIface: "enp5s0"
-  # asm (FF0x) is the reference-composition posture: the platform NADs use
+  # asm is the reference-composition posture: the platform NADs use
   # static IPAM, so publishers have no distinct per-pod source address and the
   # listener DaemonSet cannot hold one at all; both are prerequisites for SSM.
   # The charts default to ssm; their schemas do NOT enforce a bindSource, but
