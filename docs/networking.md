@@ -99,7 +99,11 @@ listing the publishers on the listener (`ssmPublishersStatic` or
 
 When any deployment opts into `sourceMode=ssm` the upstream router MUST
 enable PIM-SSM on the fabric's registered block, `FF05::B:0/112` (site)
-and `FF0E::B:0/112` (global) for group id `0x000B` (RFC 4604 s2):
+and `FF0E::B:0/112` (global) for group id `0x000B` (RFC 4604 s2). Images
+older than shard-proxy 1.45.0, shard-listener 1.39.0, retry-endpoint 1.22.0
+and shard-manifest 0.5.0 put `ssm` groups on `FF35::B`/`FF3E::B` instead, so
+check the appVersion of the chart versions pinned in
+`apps/environments/default.yaml` before switching to `ssm`. The postures:
 
 - **Posture B** (data-plane SSM, ASM control groups): PIM-SSM and
   PIM-SM (with an RP) coexist on the fabric. MLDv2 mandatory.
